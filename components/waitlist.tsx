@@ -72,7 +72,7 @@ export function Waitlist() {
         <motion.form
           noValidate
           onSubmit={onSubmit}
-          className="card waitlist flex w-full max-w-[560px] flex-wrap gap-2 rounded-full p-2 text-plum"
+          className="card waitlist flex w-full max-w-[560px] items-center gap-2 rounded-full p-2 text-plum"
           {...reveal}
         >
           <label htmlFor="wm-email" className="sr-only">
@@ -87,15 +87,17 @@ export function Waitlist() {
             placeholder="you@email.com"
             aria-invalid={status.kind === "error" || undefined}
             aria-describedby="form-note"
-            className="input w-auto min-w-0 flex-[1_1_200px]"
+            className="input w-auto min-w-0 flex-1 max-[440px]:px-4"
           />
           <motion.button
             type="submit"
-            className="btn btn-primary flex-none"
+            className="btn btn-primary flex-none max-[440px]:px-4"
             animate={status.kind === "joined" ? { scale: [1, 1.08, 1] } : undefined}
             transition={{ duration: 0.5, ease: "easeOut" }}
           >
-            <span>{status.kind === "joined" ? "You're on the list" : "Join waitlist"}</span>
+            {/* Short label on narrow screens so the field and button always share one row. */}
+            <span className="max-[440px]:hidden">{status.kind === "joined" ? "You're on the list" : "Join waitlist"}</span>
+            <span className="hidden max-[440px]:inline">{status.kind === "joined" ? "Joined" : "Join"}</span>
             <ArrowRight className="arrow" />
           </motion.button>
         </motion.form>
