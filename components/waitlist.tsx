@@ -11,12 +11,19 @@ import { useReducedMotionValue } from "@/lib/use-prefers-reduced-motion";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /*
- * Closing art: the app icon's glyph at full size. viewBox units → px at 7.6px/unit.
+ * Closing art: the app icon's glyph, large. viewBox units → px at 6.6px/unit.
  * The sun sits on a horizon at y = 48 and rises out of it; the waveform sits below.
+ * The viewBox starts just above the ray tips (y = 6) so the art never paints
+ * above its own box, i.e. never behind the form or the note.
  */
-const ART = { width: 760, unit: 7.6, height: 86, cx: 50, cy: 48 };
+const ART = { unit: 6.6, top: 6, bottom: 86, cx: 50, cy: 48 };
 const BARS_Y = ART.cy + (LOGO.barsY - LOGO.cy);
+/** Horizontal size in px. */
 const px = (u: number) => u * ART.unit;
+/** Vertical position in px from the top of the art box. */
+const py = (u: number) => (u - ART.top) * ART.unit;
+const ART_W = px(100); // 660
+const ART_H = py(ART.bottom); // 528; keep in sync with the container height classes below
 
 type Status = { kind: "idle" } | { kind: "error" } | { kind: "joined"; email: string };
 
@@ -31,7 +38,7 @@ export function Waitlist() {
   const eased = useTransform([scrollYProgress, reduce], ([p, r]: number[]) =>
     r ? 1 : 1 - Math.pow(1 - clamp01(p), 2),
   );
-  const sunY = useTransform(eased, (e) => (1 - e) * 300);
+  const sunY = useTransform(eased, (e) => (1 - e) * 260);
   const raysRotate = useTransform(eased, (e) => -25 + 25 * e);
   const raysScale = useTransform(eased, (e) => 0.6 + 0.4 * e);
   const barsScale = useTransform(eased, (e) => 0.15 + 0.85 * e);
@@ -107,20 +114,21 @@ export function Waitlist() {
       </div>
 
       {/* The logo assembles as you reach the end: the sun rises over a live waveform. */}
-      <div aria-hidden="true" className="pointer-events-none relative mt-12 h-[480px] max-sm:h-[330px]">
+      {/* Height = ART_H (528px), or ×0.6 on small screens. overflow-y-clip keeps it out of the text above. */}
+      <div aria-hidden="true" className="pointer-events-none relative mt-12 h-[528px] overflow-y-clip max-sm:h-[317px]">
         <div
           className="absolute bottom-0 left-1/2 origin-bottom max-sm:scale-[0.6]"
-          style={{ width: ART.width, height: px(ART.height), marginLeft: -ART.width / 2 }}
+          style={{ width: ART_W, height: ART_H, marginLeft: -ART_W / 2 }}
         >
           {/* Everything above the horizon; the sun is clipped until it rises. */}
-          <div className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: px(ART.cy + LOGO.stroke / 2) }}>
+          <div className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: py(ART.cy + LOGO.stroke / 2) }}>
             <motion.div className="absolute inset-0" style={{ y: sunY }}>
               <motion.div
                 className="absolute inset-0"
                 style={{
                   rotate: raysRotate,
                   scale: raysScale,
-                  transformOrigin: `${px(ART.cx)}px ${px(ART.cy)}px`,
+                  transformOrigin: `${px(ART.cx)}px ${py(ART.cy)}px`,
                 }}
               >
                 <SunSvg>
@@ -144,7 +152,7 @@ export function Waitlist() {
 
           <motion.div
             className="absolute inset-0"
-            style={{ scaleY: barsScale, transformOrigin: `50% ${px(BARS_Y)}px` }}
+            style={{ scaleY: barsScale, transformOrigin: `50% ${py(BARS_Y)}px` }}
           >
             <SunSvg>
               {LOGO.bars.map((h, i) => {
@@ -172,9 +180,9 @@ export function Waitlist() {
 function SunSvg({ children }: { children: ReactNode }) {
   return (
     <svg
-      viewBox={`0 0 100 ${ART.height}`}
-      width={ART.width}
-      height={px(ART.height)}
+      viewBox={`0 ${ART.top} 100 ${ART.bottom - ART.top}`}
+      width={ART_W}
+      height={ART_H}
       className="absolute top-0 left-0 block overflow-visible"
       fill="none"
       stroke="#FFFFFF"

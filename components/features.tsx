@@ -110,7 +110,8 @@ function FeatureCard({
 function AudioNotesArt() {
   return (
     <div className="flex flex-1 flex-col justify-center gap-3">
-      <div className="flex items-center gap-3 rounded-[20px] border border-line bg-cream p-3.5">
+      {/* Staggered, but the same width: the first shifts left, the second right. */}
+      <div className="mr-7 flex items-center gap-3 rounded-[20px] border border-line bg-cream p-3.5">
         <Avatar initials="JL" size={40} color="var(--orange)" />
         <Wave bars={30} seed={1.9} max={34} min={6} className="h-9 flex-1 overflow-hidden text-orange" />
         <span className="text-xs font-bold text-mauve">0:08</span>

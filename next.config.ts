@@ -2,20 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  experimental: {
-    // Vercel restores .next/cache between builds, and a restored Turbopack cache
-    // shipped an outdated copy of globals.css (new Tailwind utilities, old tokens).
-    // Builds are fast enough cold; always compile CSS from source.
-    turbopackFileSystemCacheForBuild: false,
-  },
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  experimental: {
+    // A restored Turbopack build cache once shipped an outdated globals.css to
+    // Vercel. Builds are fast enough cold, so always compile from source.
+    turbopackFileSystemCacheForBuild: false,
   },
 };
 
