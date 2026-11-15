@@ -65,12 +65,10 @@ export const Users = icon(
   "Users",
 );
 
-export const Sun = icon(
-  <>
-    <circle cx="12" cy="12" r="4" />
-    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-  </>,
-  "Sun",
+/** Small sunrise from the logo: half-sun arc with rounded rays. */
+export const Sunrise = icon(
+  <path d="M7 16a5 5 0 0 1 10 0M5 16H2.5M7.05 11.05 5.28 9.28M12 9V6.5M16.95 11.05l1.77-1.77M19 16h2.5M4 20h16" />,
+  "Sunrise",
 );
 
 export const Moon = icon(<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />, "Moon");

@@ -1,13 +1,36 @@
 import { ImageResponse } from "next/og";
+import { GLYPH_PATH, LOGO } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
 export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const RAY_ANGLES = [-72, -36, 0, 36, 72];
+const HEADLINE = "wake up to your mates, not a siren.";
 
-export default function OpengraphImage() {
+/**
+ * Fetch a subset of Bricolage Grotesque as TTF for the card (falls back to the default font).
+ * Cached, so the image is still prerendered once at build time.
+ */
+async function loadDisplayFont(text: string) {
+  "use cache";
+  try {
+    const css = await (
+      await fetch(
+        `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&text=${encodeURIComponent(text)}`,
+      )
+    ).text();
+    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
+    if (!url) return undefined;
+    return await (await fetch(url)).arrayBuffer();
+  } catch {
+    return undefined;
+  }
+}
+
+export default async function OpengraphImage() {
+  const font = await loadDisplayFont(`${HEADLINE}wakemates`);
+
   return new ImageResponse(
     (
       <div
@@ -15,40 +38,39 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "space-between",
-          padding: "72px 80px 0",
-          background: "linear-gradient(180deg, #FFF8F1 0%, #FFEFE3 34%, #FFC49B 72%, #F4964A 100%)",
+          padding: "0 90px",
+          background: "linear-gradient(160deg, #FFF9F0 0%, #FFF1DA 45%, #FFD58A 100%)",
           color: "#3E2C41",
+          fontFamily: font ? "Bricolage" : undefined,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: "-0.03em" }}>wakemates</div>
-          <div
-            style={{
-              display: "flex",
-              maxWidth: 900,
-              fontSize: 92,
-              fontWeight: 800,
-              lineHeight: 0.95,
-              letterSpacing: "-0.045em",
-            }}
-          >
-            wake up to your mates, not a siren.
+        <div style={{ display: "flex", flexDirection: "column", gap: 34, maxWidth: 640 }}>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 800, letterSpacing: "-0.03em" }}>wakemates</div>
+          <div style={{ display: "flex", fontSize: 84, fontWeight: 800, lineHeight: 0.98, letterSpacing: "-0.045em" }}>
+            {HEADLINE}
           </div>
         </div>
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <svg viewBox="0 0 100 56" width="640" height="358">
-            {RAY_ANGLES.map((angle) => (
-              <g key={angle} transform={`rotate(${angle} 50 56)`}>
-                <polygon points="46.8,30 53.2,30 50,4" fill="#3E2C41" fillOpacity="0.16" />
-              </g>
-            ))}
-            <path d="M30 56 A20 20 0 0 1 70 56 Z" fill="#FFD97A" />
+        <div
+          style={{
+            display: "flex",
+            width: 360,
+            height: 360,
+            borderRadius: 81,
+            background: "linear-gradient(180deg, #FFD21A 0%, #FFC400 28%, #FF9C00 64%, #FF7A00 100%)",
+            boxShadow: "0 40px 80px -30px rgba(255, 122, 0, 0.7)",
+          }}
+        >
+          <svg viewBox="0 0 100 100" width="360" height="360">
+            <path d={GLYPH_PATH} fill="none" stroke="#FFFFFF" strokeWidth={LOGO.stroke} strokeLinecap="round" />
           </svg>
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: font ? [{ name: "Bricolage", data: font, weight: 800, style: "normal" }] : undefined,
+    },
   );
 }

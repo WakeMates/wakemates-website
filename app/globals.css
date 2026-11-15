@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * WakeMates design tokens.
- * A single, deliberate light brand theme: cream → twilight → sunrise.
+ * WakeMates design tokens, built around the app icon: white rounded-stroke
+ * line art on a golden-yellow → orange gradient. Plum is the ink color.
  */
 :root {
   color-scheme: light;
@@ -10,19 +10,24 @@
   --plum: #3e2c41;
   --plum-2: #5c4a5e;
   --mauve: #7a6a7c;
-  --cream: #fff8f1;
+  --cream: #fff9f0;
   --white: #ffffff;
-  --tint: #ffefe3;
-  --line: #f1dfd3;
-  --orange: #f4964a;
-  --peach: #ffc49b;
-  --coral: #ff9a8b;
-  --butter: #ffd97a;
+  --tint: #fff1da;
+  --line: #f4e2c8;
+  --sun: #ffc400;
+  --amber: #ff9c00;
+  --orange: #ff8a00;
+  --peach: #ffd58a;
+  --coral: #ff7a2e;
+  --butter: #ffe48f;
   --lavender: #c8b6e2;
   --twilight: #2a2340;
   --dusk: #5b3f5f;
   --success: #8ccfa8;
   --error: #e8737a;
+
+  /* The app icon's fill, top to bottom. */
+  --brand-gradient: linear-gradient(180deg, #ffd21a 0%, #ffc400 28%, #ff9c00 64%, #ff7a00 100%);
 
   --display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
   --body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -38,6 +43,8 @@
   --color-cream: var(--cream);
   --color-tint: var(--tint);
   --color-line: var(--line);
+  --color-sun: var(--sun);
+  --color-amber: var(--amber);
   --color-orange: var(--orange);
   --color-peach: var(--peach);
   --color-coral: var(--coral);
@@ -142,18 +149,20 @@
     transform: translateY(0) scale(0.97);
   }
   .btn-primary {
-    background: var(--orange);
+    background: var(--brand-gradient);
     color: var(--plum);
     box-shadow:
-      0 10px 30px -10px rgba(244, 150, 74, 0.9),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      0 10px 30px -10px rgba(255, 138, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(158, 72, 0, 0.18);
   }
   .btn-primary:hover {
     color: var(--plum);
-    background: #f68c38;
+    background: var(--brand-gradient);
     box-shadow:
-      0 16px 36px -10px rgba(244, 150, 74, 1),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      0 16px 36px -10px rgba(255, 138, 0, 1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(158, 72, 0, 0.18);
   }
   .btn-outline {
     background: rgba(255, 255, 255, 0.7);
@@ -233,7 +242,7 @@
     color: var(--mauve);
   }
   .waitlist:focus-within {
-    box-shadow: 0 0 0 4px rgba(244, 150, 74, 0.35);
+    box-shadow: 0 0 0 4px rgba(255, 156, 0, 0.35);
   }
 
   /* Tabs */
@@ -365,7 +374,7 @@
     overflow: hidden;
   }
   .sunrise-screen {
-    background: linear-gradient(180deg, var(--peach) 0%, var(--orange) 58%, var(--coral) 100%);
+    background: var(--brand-gradient);
   }
 
   /* Type */
@@ -450,6 +459,12 @@
   .glow-dot {
     animation: glow 2s ease-in-out infinite;
   }
+  /* Waveform bars drawn as SVG lines (logo style), gently "speaking". */
+  .eq {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eq 1.7s ease-in-out infinite;
+  }
 
   .nav-links {
     display: flex;
@@ -514,6 +529,15 @@
   }
   50% {
     transform: scaleY(1.12);
+  }
+}
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
   }
 }
 @keyframes glow {

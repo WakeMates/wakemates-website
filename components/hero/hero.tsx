@@ -5,18 +5,17 @@ import { motion, useMotionValue, useScroll, useTransform, type MotionValue } fro
 import { AlarmScreen } from "@/components/hero/alarm-screen";
 import { Avatar } from "@/components/ui/avatar";
 import { ArrowRight, Flame, Play } from "@/components/ui/icons";
+import { arcPath, LOGO, RAY_ANGLES } from "@/components/ui/logo";
 import { Wave } from "@/components/ui/wave";
 import { EASE } from "@/lib/motion";
 import { usePrefersReducedMotion, useReducedMotionValue } from "@/lib/use-prefers-reduced-motion";
 
 const HEADLINE = ["wake", "up", "to", "your", "mates,", "not", "a", "siren."];
-const RAYS = [
-  { angle: -72, delay: -1.6 },
-  { angle: -36, delay: -0.8 },
-  { angle: 0, delay: 0 },
-  { angle: 36, delay: -0.8 },
-  { angle: 72, delay: -1.6 },
-];
+/* Hero sun: the logo's sunrise, scaled up (same ray-to-arc proportions). */
+const SUN = { cx: 50, cy: 53, r: 20 };
+const SUN_K = SUN.r / LOGO.r;
+const SUN_RAY_IN = LOGO.rayIn * SUN_K;
+const SUN_RAY_OUT = LOGO.rayOut * SUN_K;
 
 const fadeUp = (i: number) => ({
   initial: { y: 24, opacity: 0 },
@@ -87,7 +86,7 @@ export function Hero() {
       {/* Cursor-following warm glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(520px_circle_at_var(--mx)_var(--my),rgba(255,217,122,0.45),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(520px_circle_at_var(--mx)_var(--my),rgba(255,214,0,0.32),transparent_60%)]"
       />
 
       {/* Rising sun behind everything */}
@@ -98,21 +97,33 @@ export function Hero() {
       >
         <motion.div initial={{ y: 260 }} animate={{ y: 0 }} transition={{ duration: 2, ease: EASE }}>
           <svg viewBox="0 0 100 56" width="1100" height="616" className="block overflow-visible">
-            <path d="M23 56 A27 27 0 0 1 77 56 Z" fill="#FFD97A" opacity=".35" />
-            {RAYS.map((ray, i) => (
-              <g key={ray.angle} transform={`rotate(${ray.angle} 50 56)`}>
-                <g className="breathe" style={{ animationDelay: `${ray.delay}s` }}>
-                  <motion.polygon
-                    points="46.8,30 53.2,30 50,4"
-                    fill="#3E2C41"
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 0.16, scale: 1 }}
-                    transition={{ type: "spring", bounce: 0.45, duration: 1, delay: 0.8 + i * 0.06 }}
-                  />
+            <defs>
+              <radialGradient id="hero-sun-glow" cx="50%" cy="100%" r="50%">
+                <stop offset="0" stopColor="#FFE48F" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#FFE48F" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <ellipse cx={SUN.cx} cy={SUN.cy} rx="44" ry="36" fill="url(#hero-sun-glow)" />
+            <g fill="none" stroke="#FFFFFF" strokeLinecap="round" strokeWidth={3}>
+              <motion.path
+                d={arcPath(SUN.cx, SUN.cy, SUN.r)}
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.9 }}
+                transition={{ duration: 1.3, ease: EASE, delay: 0.35 }}
+              />
+              {RAY_ANGLES.map((angle, i) => (
+                <g key={angle} transform={`rotate(${angle} ${SUN.cx} ${SUN.cy})`}>
+                  <g className="breathe" style={{ animationDelay: `${-Math.abs(angle) / 37.5}s` }}>
+                    <motion.path
+                      d={`M${SUN.cx} ${SUN.cy - SUN_RAY_IN} V${SUN.cy - SUN_RAY_OUT}`}
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.55 }}
+                      transition={{ duration: 0.7, ease: EASE, delay: 1 + Math.abs(i - 3) * 0.08 }}
+                    />
+                  </g>
                 </g>
-              </g>
-            ))}
-            <path d="M30 56 A20 20 0 0 1 70 56 Z" fill="#FFD97A" />
+              ))}
+            </g>
           </svg>
         </motion.div>
       </motion.div>
@@ -217,7 +228,7 @@ function Swoosh() {
       <motion.path
         d="M3 14 C 50 4, 120 2, 197 10"
         fill="none"
-        stroke="#F4964A"
+        stroke="#FF9C00"
         strokeWidth={7}
         strokeLinecap="round"
         initial={{ pathLength: 0 }}

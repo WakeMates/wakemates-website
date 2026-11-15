@@ -1,14 +1,22 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight } from "@/components/ui/icons";
+import { arcPath, LOGO, RAY_ANGLES } from "@/components/ui/logo";
 import { reveal } from "@/lib/motion";
 import { clamp01 } from "@/lib/utils";
 import { useReducedMotionValue } from "@/lib/use-prefers-reduced-motion";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const RAY_ANGLES = [-72, -36, 0, 36, 72];
+
+/*
+ * Closing art: the app icon's glyph at full size. viewBox units → px at 7.6px/unit.
+ * The sun sits on a horizon at y = 48 and rises out of it; the waveform sits below.
+ */
+const ART = { width: 760, unit: 7.6, height: 86, cx: 50, cy: 48 };
+const BARS_Y = ART.cy + (LOGO.barsY - LOGO.cy);
+const px = (u: number) => u * ART.unit;
 
 type Status = { kind: "idle" } | { kind: "error" } | { kind: "joined"; email: string };
 
@@ -23,10 +31,10 @@ export function Waitlist() {
   const eased = useTransform([scrollYProgress, reduce], ([p, r]: number[]) =>
     r ? 1 : 1 - Math.pow(1 - clamp01(p), 2),
   );
-  const sunY = useTransform(eased, (e) => (1 - e) * 320);
-  const sunScale = useTransform(eased, (e) => 0.85 + 0.15 * e);
+  const sunY = useTransform(eased, (e) => (1 - e) * 300);
   const raysRotate = useTransform(eased, (e) => -25 + 25 * e);
   const raysScale = useTransform(eased, (e) => 0.6 + 0.4 * e);
+  const barsScale = useTransform(eased, (e) => 0.15 + 0.85 * e);
 
   // TODO: send the email to your signup provider (e.g. a server action or /api route).
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -51,7 +59,7 @@ export function Waitlist() {
     <section
       id="waitlist"
       ref={ref}
-      className="band relative overflow-hidden bg-[linear-gradient(180deg,var(--twilight)_0%,var(--dusk)_30%,var(--coral)_72%,var(--peach)_100%)] pt-[140px] text-cream"
+      className="band relative overflow-hidden bg-[linear-gradient(180deg,var(--twilight)_0%,var(--dusk)_26%,var(--coral)_56%,var(--orange)_78%,var(--amber)_100%)] pt-[140px] text-cream"
     >
       <div className="relative z-[2] mx-auto flex max-w-[760px] flex-col items-center gap-7 text-center">
         <motion.h2 className="display m-0 text-[clamp(48px,7vw,104px)] leading-[0.92]" {...reveal}>
@@ -96,30 +104,82 @@ export function Waitlist() {
         </motion.span>
       </div>
 
-      {/* The sun rises as you scroll to the bottom of the page. */}
-      <div aria-hidden="true" className="pointer-events-none relative mt-10 h-[360px]">
-        <motion.div
-          className="absolute bottom-0 left-1/2 -ml-[450px] h-[504px] w-[900px]"
-          style={{ y: sunY, scale: sunScale }}
+      {/* The logo assembles as you reach the end: the sun rises over a live waveform. */}
+      <div aria-hidden="true" className="pointer-events-none relative mt-12 h-[480px] max-sm:h-[330px]">
+        <div
+          className="absolute bottom-0 left-1/2 origin-bottom max-sm:scale-[0.6]"
+          style={{ width: ART.width, height: px(ART.height), marginLeft: -ART.width / 2 }}
         >
-          {/* Rays pivot around the sun's center: (50, 54) in viewBox units = (450px, 486px). */}
+          {/* Everything above the horizon; the sun is clipped until it rises. */}
+          <div className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: px(ART.cy + LOGO.stroke / 2) }}>
+            <motion.div className="absolute inset-0" style={{ y: sunY }}>
+              <motion.div
+                className="absolute inset-0"
+                style={{
+                  rotate: raysRotate,
+                  scale: raysScale,
+                  transformOrigin: `${px(ART.cx)}px ${px(ART.cy)}px`,
+                }}
+              >
+                <SunSvg>
+                  {RAY_ANGLES.map((a) => (
+                    <line
+                      key={a}
+                      x1={ART.cx}
+                      y1={ART.cy - LOGO.rayIn}
+                      x2={ART.cx}
+                      y2={ART.cy - LOGO.rayOut}
+                      transform={`rotate(${a} ${ART.cx} ${ART.cy})`}
+                    />
+                  ))}
+                </SunSvg>
+              </motion.div>
+              <SunSvg>
+                <path d={arcPath(ART.cx, ART.cy, LOGO.r)} />
+              </SunSvg>
+            </motion.div>
+          </div>
+
           <motion.div
             className="absolute inset-0"
-            style={{ rotate: raysRotate, scale: raysScale, transformOrigin: "450px 486px" }}
+            style={{ scaleY: barsScale, transformOrigin: `50% ${px(BARS_Y)}px` }}
           >
-            <svg viewBox="0 0 100 56" width="900" height="504" className="block overflow-visible">
-              {RAY_ANGLES.map((angle) => (
-                <g key={angle} transform={`rotate(${angle} 50 54)`}>
-                  <polygon points="47.4,30 52.6,30 50,4" fill="#3E2C41" />
-                </g>
-              ))}
-            </svg>
+            <SunSvg>
+              {LOGO.bars.map((h, i) => {
+                const x = ART.cx + (i - (LOGO.bars.length - 1) / 2) * LOGO.barGap;
+                return (
+                  <line
+                    key={i}
+                    className="eq"
+                    style={{ animationDelay: `${-(i * 0.17).toFixed(2)}s` }}
+                    x1={x}
+                    y1={BARS_Y - h}
+                    x2={x}
+                    y2={BARS_Y + h}
+                  />
+                );
+              })}
+            </SunSvg>
           </motion.div>
-          <svg viewBox="0 0 100 56" width="900" height="504" className="absolute inset-0 block overflow-visible">
-            <path d="M28 56 A22 22 0 0 1 72 56 Z" fill="#FFD97A" />
-          </svg>
-        </motion.div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function SunSvg({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox={`0 0 100 ${ART.height}`}
+      width={ART.width}
+      height={px(ART.height)}
+      className="absolute top-0 left-0 block overflow-visible"
+      fill="none"
+      stroke="#FFFFFF"
+      strokeWidth={LOGO.stroke}
+      strokeLinecap="round"
+    >
+      {children}
+    </svg>
   );
 }

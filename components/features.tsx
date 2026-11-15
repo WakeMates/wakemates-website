@@ -11,7 +11,8 @@ import {
   type Variants,
 } from "motion/react";
 import { Avatar } from "@/components/ui/avatar";
-import { Check, Flame, Mic, Sun, Users } from "@/components/ui/icons";
+import { Check, Flame, Mic, Users } from "@/components/ui/icons";
+import { LogoMark } from "@/components/ui/logo";
 import { Wave } from "@/components/ui/wave";
 import { EASE, reveal } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -158,8 +159,8 @@ function OrbitArt() {
       >
         <div aria-hidden="true" className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-line" />
         <div aria-hidden="true" className="absolute inset-[52px] rounded-full border-[1.5px] border-dashed border-line" />
-        <div className="absolute top-1/2 left-1/2 -mt-[38px] -ml-[38px] flex h-[76px] w-[76px] items-center justify-center rounded-full bg-butter text-plum shadow-[0_0_0_12px_rgba(255,217,122,0.3)]">
-          <Sun size={30} />
+        <div className="absolute top-1/2 left-1/2 -mt-[38px] -ml-[38px] rounded-[18px] shadow-[0_0_0_12px_rgba(255,196,0,0.18),0_14px_30px_-10px_rgba(255,138,0,0.6)]">
+          <LogoMark size={76} gradientId="wm-logo-orbit" className="block" />
         </div>
         <motion.div variants={orbitItem} className="absolute -top-1.5 left-1/2 -ml-[26px]">
           <OnlineAvatar initials="JL" color="var(--orange)" online />

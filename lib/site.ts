@@ -15,7 +15,7 @@ export const site = {
   title: "WakeMates · wake up to your mates, not a siren",
   description:
     "Your friends leave voice notes on your alarm. The moment it goes off, you hear them instead of a beep. Start every morning with your squad, and with a smile.",
-  aboutUrl: "https://www.wakematesapp.com/about-us",
+  aboutUrl: "/about-us",
   supportEmail: "support@wakematesapp.com",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com" },

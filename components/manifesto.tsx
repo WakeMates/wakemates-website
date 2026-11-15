@@ -8,11 +8,11 @@ import { useReducedMotionValue } from "@/lib/use-prefers-reduced-motion";
 
 const SEGMENTS: Array<{ text: string; color?: string }> = [
   { text: "waking up shouldn't be a solo mission." },
-  { text: "wakemates", color: "var(--peach)" },
+  { text: "wakemates", color: "var(--sun)" },
   { text: "turns your alarm into a moment with your people: connection, laughter, a little push." },
-  { text: "no more generic beeps.", color: "var(--butter)" },
+  { text: "no more generic beeps.", color: "var(--lavender)" },
   { text: "it's not just an app; it's a better way to" },
-  { text: "begin.", color: "var(--coral)" },
+  { text: "begin.", color: "var(--orange)" },
 ];
 
 const WORDS = SEGMENTS.flatMap(({ text, color }) => text.split(/\s+/).map((word) => ({ word, color })));

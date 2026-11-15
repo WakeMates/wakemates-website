@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { LogoMark } from "@/components/ui/logo";
 import { site } from "@/lib/site";
 
 export function SiteFooter() {
@@ -6,7 +8,10 @@ export function SiteFooter() {
       <div className="wrap flex flex-col gap-12">
         <div className="flex flex-wrap justify-between gap-10">
           <div className="flex max-w-[320px] flex-col gap-3">
-            <span className="font-display text-[28px] font-extrabold tracking-[-0.03em]">wakemates</span>
+            <span className="flex items-center gap-3">
+              <LogoMark size={40} gradientId="wm-logo-footer" />
+              <span className="font-display text-[28px] font-extrabold tracking-[-0.03em]">wakemates</span>
+            </span>
             <span className="text-[15px] leading-[1.6] text-mauve">
               The social alarm clock. Made in California, USA.
             </span>
@@ -17,9 +22,9 @@ export function SiteFooter() {
               <a href={`mailto:${site.supportEmail}`} className="text-[15px] font-medium">
                 {site.supportEmail}
               </a>
-              <a href={site.aboutUrl} className="text-[15px] font-medium">
+              <Link href={site.aboutUrl} className="text-[15px] font-medium">
                 About us
-              </a>
+              </Link>
             </div>
             <div className="flex flex-col gap-3">
               <FooterHeading>Socials</FooterHeading>

@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="24" fill="#FFF8F1"/>
-  <g transform="translate(0 18)">
-    <g transform="rotate(-72 50 54)"><polygon points="45 32 55 32 50 6" fill="#3E2C41"/></g>
-    <g transform="rotate(-36 50 54)"><polygon points="45 32 55 32 50 6" fill="#3E2C41"/></g>
-    <g transform="rotate(0 50 54)"><polygon points="45 32 55 32 50 6" fill="#3E2C41"/></g>
-    <g transform="rotate(36 50 54)"><polygon points="45 32 55 32 50 6" fill="#3E2C41"/></g>
-    <g transform="rotate(72 50 54)"><polygon points="45 32 55 32 50 6" fill="#3E2C41"/></g>
-    <path d="M27 54 A23 23 0 0 1 73 54 Z" fill="#F4964A"/>
-  </g>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD21A"/>
+      <stop offset=".28" stop-color="#FFC400"/>
+      <stop offset=".64" stop-color="#FF9C00"/>
+      <stop offset="1" stop-color="#FF7A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="22.5" fill="url(#g)"/>
+  <path d="M31 51.5A19 19 0 0 1 69 51.5M24.00 51.50L12.50 51.50M27.48 38.50L17.52 32.75M37.00 28.98L31.25 19.02M50.00 25.50L50.00 14.00M63.00 28.98L68.75 19.02M72.52 38.50L82.48 32.75M76.00 51.50L87.50 51.50M14.60 68.80V74.40M20.50 63.40V79.80M26.40 68.30V74.90M32.30 60.60V82.60M38.20 68.30V74.90M44.10 65.10V78.10M50.00 59.60V83.60M55.90 65.10V78.10M61.80 68.30V74.90M67.70 60.60V82.60M73.60 68.30V74.90M79.50 63.40V79.80M85.40 68.80V74.40" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/>
 </svg>

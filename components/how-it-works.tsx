@@ -162,7 +162,7 @@ function SetAlarmPhone() {
 
   return (
     <div className="phone-screen flex flex-col bg-cream">
-      <div className="flex items-center justify-between bg-linear-135 from-peach to-orange px-5 pt-[52px] pb-[18px]">
+      <div className="flex items-center justify-between bg-linear-135 from-sun to-orange px-5 pt-[52px] pb-[18px]">
         <div className="flex flex-col">
           <span className="text-[22px] font-bold tracking-[-0.02em]">Rise and Shine,</span>
           <span className="-mt-0.5 text-[26px] font-bold tracking-[-0.03em]">Maya</span>
