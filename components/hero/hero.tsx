@@ -133,7 +133,7 @@ export function Hero() {
         <div className="flex min-w-0 flex-col items-start gap-7">
           <motion.span className="badge" {...fadeUp(0)}>
             <span className="glow-dot h-2 w-2 rounded-full bg-orange" />
-            the social alarm clock
+            sunvo · the social alarm clock
           </motion.span>
 
           <h1 className="display m-0 flex flex-wrap gap-x-[0.22em] text-[clamp(52px,7.4vw,108px)] leading-[0.92]">
