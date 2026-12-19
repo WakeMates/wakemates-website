@@ -26,7 +26,7 @@ const STEPS: Array<{ label: string; title: string; text: string; icon: ReactNode
   {
     label: "registration",
     title: "sync & connect.",
-    text: "Download WakeMates and sync your contacts. Building your network of friends is the first step to turning boring alarms into social wake-up calls.",
+    text: "Download SunVo and sync your contacts. Building your network of friends is the first step to turning boring alarms into social wake-up calls.",
     icon: <Users />,
   },
   {
@@ -126,7 +126,7 @@ export default function AboutPage() {
                 make mornings vibrant, social, and full of life.
               </h2>
               <p className="m-0 text-lg leading-[1.6] font-medium">
-                WakeMates is coming to iPhone first. Get on the list and we&apos;ll let you know the moment it&apos;s
+                SunVo, our first app, is coming to iPhone first. Get on the list and we&apos;ll let you know the moment it&apos;s
                 ready.
               </p>
               <Link className="btn btn-outline border-white/70 bg-white/85" href="/#waitlist">
