@@ -27,6 +27,15 @@ export function SiteFooter() {
               </Link>
             </div>
             <div className="flex flex-col gap-3">
+              <FooterHeading>Legal</FooterHeading>
+              <Link href="/privacy" className="text-[15px] font-medium">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="text-[15px] font-medium">
+                Terms of Service
+              </Link>
+            </div>
+            <div className="flex flex-col gap-3">
               <FooterHeading>Socials</FooterHeading>
               <div className="flex max-w-[320px] flex-wrap gap-2">
                 {site.socials.map((s) => (
