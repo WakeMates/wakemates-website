@@ -74,12 +74,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Accurate information.",
-    text: " Give us accurate information and keep it current, including your phone number if you use it to sign in. If you change numbers and don't update your account, the new owner of your old number could gain access, and we are not responsible for that.",
-  },
-  {
-    type: "p",
-    lead: "Text messages.",
-    text: " If you sign up with a phone number, you agree that we may send you text messages for verification and account security. We will send promotional texts only if you separately opt in. Reply STOP to stop texts at any time. Message and data rates may apply.",
+    text: " Give us accurate information and keep it current, including your email address, which we use to sign you in and to contact you about your account. If you lose access to that email address, you may lose access to your account.",
   },
   {
     type: "p",
@@ -90,7 +85,7 @@ const CONTENT: Block[] = [
   { type: "h2", text: "4. How SunVo works, and alarm reliability" },
   {
     type: "p",
-    text: "SunVo lets you connect with friends, record short voice messages for each other, and set alarms that play a friend's message when you wake up. Only people you accept as friends can send you wake-up messages, and you choose which messages play.",
+    text: "SunVo lets you connect with friends, record short voice messages for each other, and set alarms that play a friend's message when you wake up. Only people you accept as friends can send you wake-up messages, and you choose which messages play. Your friends can see your alarm times and labels so they can send you messages.",
   },
   {
     type: "p",
@@ -106,7 +101,7 @@ const CONTENT: Block[] = [
   { type: "h2", text: "5. Your content" },
   {
     type: "p",
-    text: "\"Your Content\" means anything you create or share through the Services, including voice messages, profile photos, usernames and text.",
+    text: "\"Your Content\" means anything you create or share through the Services, including voice messages, your name, username and text.",
   },
   { type: "p", lead: "You own Your Content.", text: " We do not claim ownership of it." },
   {
@@ -132,7 +127,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Storage.",
-    text: " Voice messages are kept until you or the recipient deletes them. We are not a backup service, so keep your own copy of anything you want to save.",
+    text: " Voice messages are deleted from our servers once they are delivered to your friend's phone. The copy on their phone stays until they delete it. We are not a backup service, so keep your own copy of anything you want to save.",
   },
 
   { type: "h2", text: "6. Community rules" },
@@ -218,7 +213,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Third-party services.",
-    text: " The Services rely on providers such as Apple (iOS and the App Store) and our hosting, messaging and analytics vendors. Your use of their products is governed by their own terms, and we are not responsible for them.",
+    text: " The Services rely on providers such as Apple (iOS and the App Store) and Google Firebase (hosting, database, file storage and sign-in). Your use of their products is governed by their own terms, and we are not responsible for them.",
   },
   { type: "p", lead: "Terms required by Apple.", text: " If you downloaded the app from the App Store:" },
   {
@@ -315,7 +310,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "30-day opt-out.",
-    text: " You may opt out of this arbitration agreement by emailing support@wakematesapp.com within 30 days after you first accept these Terms, with your name, username or phone number, and a clear statement that you opt out of arbitration. Opting out does not affect any other part of these Terms.",
+    text: " You may opt out of this arbitration agreement by emailing support@wakematesapp.com within 30 days after you first accept these Terms, with your name, username or email address, and a clear statement that you opt out of arbitration. Opting out does not affect any other part of these Terms.",
   },
   {
     type: "p",
@@ -337,7 +332,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Changes to these Terms.",
-    text: " We may update these Terms. If a change is material, we will notify you in the app or by email or text at least 14 days before it takes effect, unless it is required sooner by law or for safety. Continuing to use the Services after the effective date means you accept the update. If you don't agree, stop using the Services and delete your account.",
+    text: " We may update these Terms. If a change is material, we will notify you in the app or by email at least 14 days before it takes effect, unless it is required sooner by law or for safety. Continuing to use the Services after the effective date means you accept the update. If you don't agree, stop using the Services and delete your account.",
   },
   {
     type: "p",
