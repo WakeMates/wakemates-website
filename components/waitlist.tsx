@@ -59,7 +59,7 @@ export function Waitlist() {
     status.kind === "error"
       ? "Enter an email address like you@email.com."
       : status.kind === "joined"
-        ? `Thanks! We'll email ${status.email} when WakeMates is ready.`
+        ? `Thanks! We'll email ${status.email} when SunVo is ready.`
         : "Free to join · iPhone first";
 
   return (
@@ -74,7 +74,7 @@ export function Waitlist() {
         </motion.h2>
         <motion.p className="m-0 max-w-[520px] text-[19px] leading-[1.55]" {...reveal}>
           Turn your alarm into a morning ritual with your squad. Get on the list and we&apos;ll let you know the
-          moment WakeMates is ready.
+          moment SunVo is ready.
         </motion.p>
         <motion.form
           noValidate

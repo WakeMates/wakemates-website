@@ -39,7 +39,7 @@ export function Features() {
             different.
           </h2>
           <p className="lead max-w-[380px]">
-            Mornings are better when they&apos;re shared. Here&apos;s what makes WakeMates more than an alarm.
+            Mornings are better when they&apos;re shared. Here&apos;s what makes SunVo more than an alarm.
           </p>
         </motion.div>
 
