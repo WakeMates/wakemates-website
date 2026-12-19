@@ -8,7 +8,7 @@ import { useReducedMotionValue } from "@/lib/use-prefers-reduced-motion";
 
 const SEGMENTS: Array<{ text: string; color?: string }> = [
   { text: "waking up shouldn't be a solo mission." },
-  { text: "wakemates", color: "var(--sun)" },
+  { text: "sunvo", color: "var(--sun)" },
   { text: "turns your alarm into a moment with your people: connection, laughter, a little push." },
   { text: "no more generic beeps.", color: "var(--lavender)" },
   { text: "it's not just an app; it's a better way to" },
