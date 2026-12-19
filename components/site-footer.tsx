@@ -13,7 +13,7 @@ export function SiteFooter() {
               <span className="font-display text-[28px] font-extrabold tracking-[-0.03em]">wakemates</span>
             </span>
             <span className="text-[15px] leading-[1.6] text-mauve">
-              The social alarm clock. Made in California, USA.
+              Home of SunVo, the social alarm clock. Made in California, USA.
             </span>
           </div>
           <div className="flex flex-wrap gap-14">
