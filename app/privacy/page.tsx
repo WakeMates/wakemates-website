@@ -55,8 +55,13 @@ const CONTENT: Block[] = [
     rows: [
       [
         "Account information",
-        "Name or display name, username, phone number, date of birth or age confirmation, profile photo",
+        "Name, username and email address. Your password is stored in encrypted form by our sign-in provider.",
         "You",
+      ],
+      [
+        "Age confirmation",
+        "Whether you are 13 to 17 or 18 and older, and when you agreed to our Terms. We do not keep your birth date.",
+        "You, stored on your device",
       ],
       [
         "Voice messages",
@@ -69,24 +74,14 @@ const CONTENT: Block[] = [
         "You and other users",
       ],
       [
-        "Contacts",
-        "Phone numbers in your address book, only if you grant contacts permission, used to find friends already on the app and to send invites you choose",
-        "Your device, with permission",
-      ],
-      [
         "Alarm settings",
-        "Alarm times, repeat schedules, time zone, and which messages are assigned to which alarm",
+        "Alarm times, labels, repeat schedules, time zone, and which messages are assigned to which alarm. Your alarm times and labels are shared with your friends so they can send you wake-up messages.",
         "You and your device",
       ],
       [
         "Device and technical data",
-        "Device model, iOS version, app version, language, IP address, push notification token, crash logs and diagnostics",
-        "Your device, automatically",
-      ],
-      [
-        "Usage data",
-        "Features you use, screens viewed, and in-app actions such as sending or playing a message",
-        "Your device, automatically, through our analytics providers",
+        "Device model, iOS version, app version, language, IP address, and crash reports and diagnostics you choose to share with developers through Apple",
+        "Your device, automatically, and Apple",
       ],
       [
         "Purchase information (only if you buy something)",
@@ -99,7 +94,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Device permissions.",
-    text: " The app asks for microphone access to record messages and notification access to deliver alarms, and contacts access to find friends. You can turn these off in iOS Settings at any time, though some features will stop working.",
+    text: " The app asks for microphone access to record messages and notification access to deliver alarms. You can turn these off in iOS Settings at any time, though some features will stop working.",
   },
   {
     type: "p",
@@ -122,7 +117,7 @@ const CONTENT: Block[] = [
       { lead: "To improve the app:", text: " fix bugs, understand which features are used, and develop new ones" },
       {
         lead: "To communicate with you:",
-        text: " send verification codes, security alerts, service updates and support replies, and, if you opt in, product news",
+        text: " send account and security emails, service updates and support replies, and, if you opt in, product news",
       },
       {
         lead: "For legal reasons:",
@@ -146,11 +141,11 @@ const CONTENT: Block[] = [
     items: [
       {
         lead: "With your friends:",
-        text: " your profile, username, and the voice messages you send them. People you're not friends with can see only your username and profile photo when searching.",
+        text: " your name, username, initials, alarm times and labels, and the voice messages you send them. People who aren't your friends can find you by your name or username and see only your name, username and initials.",
       },
       {
         lead: "With service providers:",
-        text: " companies that help us run the Services under contracts limiting their use of your data to work for us. These include cloud hosting providers, SMS verification providers, analytics and crash reporting providers, and Apple for push notifications and purchases.",
+        text: " companies that help us run the Services under contracts limiting their use of your data to work for us. These include Google Firebase (cloud hosting, database, file storage and sign-in) and Apple (notifications, crash reports and purchases).",
       },
       {
         lead: "For legal and safety reasons:",
@@ -170,16 +165,15 @@ const CONTENT: Block[] = [
     type: "table",
     head: ["Information", "How long we keep it"],
     rows: [
-      ["Voice messages", "Until you or the recipient deletes it, or the account is deleted"],
+      [
+        "Voice messages",
+        "Deleted from our servers once delivered to your friend's phone. The copy on their phone stays until they delete it.",
+      ],
       [
         "Account and profile",
         "While your account is active; deleted within 30 days after you delete your account",
       ],
-      [
-        "Contacts used for friend matching",
-        "Only long enough to match, then discarded",
-      ],
-      ["Device, usage and crash data", "Up to 24 months"],
+      ["Device and diagnostics data", "Up to 24 months"],
       ["Reports and safety records", "As long as needed to keep the Services safe and meet legal obligations"],
     ],
   },
@@ -197,7 +191,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Marketing:",
-    text: " opt out of promotional emails with the unsubscribe link, or of promotional texts by replying STOP. We will still send account and security messages.",
+    text: " opt out of promotional emails with the unsubscribe link. We will still send account and security messages.",
   },
   {
     type: "p",
@@ -219,7 +213,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "How to make a request:",
-    text: " email support@wakematesapp.com. We will verify your identity, usually by confirming control of your account or phone number, and respond within 45 days. You may use an authorized agent, and we may ask for proof of their authority. If we deny your request, you may appeal by replying to our decision, and if your appeal is denied you may contact your state attorney general. We will not discriminate against you for using these rights.",
+    text: " email support@wakematesapp.com. We will verify your identity, usually by confirming control of your account or email address, and respond within 45 days. You may use an authorized agent, and we may ask for proof of their authority. If we deny your request, you may appeal by replying to our decision, and if your appeal is denied you may contact your state attorney general. We will not discriminate against you for using these rights.",
   },
   {
     type: "p",
@@ -236,7 +230,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Teens 13 to 17.",
-    text: " Teens may use SunVo with a parent's or guardian's agreement to our Terms. For teen accounts, we apply extra protections by default: only accepted friends can send messages, profiles are not searchable by phone number unless the teen turns it on, and we never send teens promotional texts. We never sell teens' personal information or use it for targeted advertising. Parents can request access to or deletion of their teen's information by emailing support@wakematesapp.com.",
+    text: " Teens may use SunVo with a parent's or guardian's agreement to our Terms. For teen accounts, only accepted friends can send them messages, and we never send teens promotional messages. We never sell teens' personal information or use it for targeted advertising. Parents can request access to or deletion of their teen's information by emailing support@wakematesapp.com.",
   },
 
   { type: "h2", text: "8. Security, changes, and contact" },
@@ -258,7 +252,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Changes.",
-    text: " We may update this Policy. If a change is material, we will notify you in the app or by email or text before it takes effect, and we will update the effective date above.",
+    text: " We may update this Policy. If a change is material, we will notify you in the app or by email before it takes effect, and we will update the effective date above.",
   },
   {
     type: "p",
