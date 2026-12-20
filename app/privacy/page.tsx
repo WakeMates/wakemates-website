@@ -173,7 +173,7 @@ const CONTENT: Block[] = [
         "Account and profile",
         "While your account is active; deleted within 30 days after you delete your account",
       ],
-      ["Device and diagnostics data", "Up to 24 months"],
+      ["Device and technical data", "Up to 24 months"],
       ["Reports and safety records", "As long as needed to keep the Services safe and meet legal obligations"],
     ],
   },
