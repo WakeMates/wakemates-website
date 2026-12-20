@@ -80,8 +80,8 @@ const CONTENT: Block[] = [
       ],
       [
         "Device and technical data",
-        "Device model, iOS version, app version, language, IP address, and crash reports and diagnostics you choose to share with developers through Apple",
-        "Your device, automatically, and Apple",
+        "Device model, iOS version, app version, language and IP address",
+        "Your device, automatically",
       ],
       [
         "Purchase information (only if you buy something)",
@@ -94,7 +94,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Device permissions.",
-    text: " The app asks for microphone access to record messages and notification access to deliver alarms. You can turn these off in iOS Settings at any time, though some features will stop working.",
+    text: " The app asks for microphone access to record messages, notification access to deliver alarms, and photo library access only so you can choose a profile picture. You can turn these off in iOS Settings at any time, though some features will stop working.",
   },
   {
     type: "p",
@@ -145,7 +145,7 @@ const CONTENT: Block[] = [
       },
       {
         lead: "With service providers:",
-        text: " companies that help us run the Services under contracts limiting their use of your data to work for us. These include Google Firebase (cloud hosting, database, file storage and sign-in) and Apple (notifications, crash reports and purchases).",
+        text: " companies that help us run the Services under contracts limiting their use of your data to work for us. These include Google Firebase (cloud hosting, database, file storage and sign-in) and Apple (notifications and purchases).",
       },
       {
         lead: "For legal and safety reasons:",
@@ -173,7 +173,7 @@ const CONTENT: Block[] = [
         "Account and profile",
         "While your account is active; deleted within 30 days after you delete your account",
       ],
-      ["Device and diagnostics data", "Up to 24 months"],
+      ["Device and technical data", "Up to 24 months"],
       ["Reports and safety records", "As long as needed to keep the Services safe and meet legal obligations"],
     ],
   },
