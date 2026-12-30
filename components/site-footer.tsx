@@ -34,6 +34,9 @@ export function SiteFooter() {
               <Link href="/terms" className="text-[15px] font-medium">
                 Terms of Service
               </Link>
+              <Link href="/support" className="text-[15px] font-medium">
+                Support
+              </Link>
             </div>
             <div className="flex flex-col gap-3">
               <FooterHeading>Socials</FooterHeading>
