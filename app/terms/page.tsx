@@ -30,7 +30,7 @@ type Block =
 
 const CONTENT: Block[] = [
   { type: "h2", text: "1. Welcome" },
-  { type: "p", lead: "Effective date: December 19, 2026" },
+  { type: "p", lead: "Effective date: January 8, 2027" },
   {
     type: "p",
     text: "These Terms of Service (\"Terms\") are a binding agreement between you and WakeMates, Inc., a Delaware corporation (\"WakeMates,\" \"we,\" \"us\"). They govern your use of the SunVo mobile app, website and related services (the \"Services\"). Our",
@@ -107,7 +107,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "The license you give us.",
-    text: " So we can run the Services, you grant WakeMates, Inc. a worldwide, non-exclusive, royalty-free, sublicensable license to host, store, copy, process, transmit, and display Your Content, solely to operate, secure, and improve the Services and to deliver Your Content to the people you choose. This license ends when Your Content is deleted from our systems, except for copies we must keep for legal reasons or that sit briefly in backups.",
+    text: " So we can run the Services, you grant WakeMates, Inc. a worldwide, non-exclusive, royalty-free, sublicensable license to host, store, copy, process, transmit, and display Your Content, solely to operate, secure, and improve the Services and to deliver Your Content to the people you choose. This license ends when Your Content is deleted from our systems, except for copies we must keep for legal reasons, copies that sit briefly in backups, and copies of reported content we keep as described in our Privacy Policy.",
   },
   {
     type: "p",
@@ -127,7 +127,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "Storage.",
-    text: " Voice messages are deleted from our servers once they are delivered to your friend's phone. The copy on their phone stays until they delete it. We are not a backup service, so keep your own copy of anything you want to save.",
+    text: " Voice messages are deleted from our servers within 7 days after they are delivered to your friend's phone. Messages that are never delivered are deleted within 30 days after they are sent. We may keep reported messages longer, as described in our Privacy Policy. The copy on their phone stays until they delete it. We are not a backup service, so keep your own copy of anything you want to save.",
   },
 
   { type: "h2", text: "6. Community rules" },
@@ -237,7 +237,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "You can leave anytime.",
-    text: " Delete your account in the app under Settings > Account > Delete Account. Deletion removes your profile and Your Content as described in our Privacy Policy. Messages already delivered may remain on a recipient's device until they are deleted there.",
+    text: " Delete your account in the app under Me > Account > Delete Account. Deletion removes your profile and Your Content as described in our Privacy Policy. Messages already delivered may remain on a recipient's device until they are deleted there.",
   },
   {
     type: "p",
