@@ -30,7 +30,7 @@ type Block =
 
 const CONTENT: Block[] = [
   { type: "h2", text: "1. Introduction" },
-  { type: "p", lead: "Effective date: December 19, 2026" },
+  { type: "p", lead: "Effective date: January 8, 2027" },
   {
     type: "p",
     text: "This Privacy Policy explains how WakeMates, Inc. (\"WakeMates,\" \"we,\" \"us\") collects, uses and shares information when you use the SunVo app, website and related services (the \"Services\"). It is part of our",
@@ -114,7 +114,7 @@ const CONTENT: Block[] = [
         lead: "To keep people safe:",
         text: " verify accounts, prevent spam and fraud, enforce our Terms, review reports, and block under-13 sign-ups",
       },
-      { lead: "To improve the app:", text: " fix bugs, understand which features are used, and develop new ones" },
+      { lead: "To improve the app:", text: " fix bugs and develop new features" },
       {
         lead: "To communicate with you:",
         text: " send account and security emails, service updates and support replies, and, if you opt in, product news",
@@ -167,14 +167,14 @@ const CONTENT: Block[] = [
     rows: [
       [
         "Voice messages",
-        "Deleted from our servers once delivered to your friend's phone. The copy on their phone stays until they delete it.",
+        "Deleted from our servers within 7 days after delivery to your friend's phone. Messages that are never delivered are deleted within 30 days after they are sent. Reported messages may be kept longer, as described below. The copy on their phone stays until they delete it.",
       ],
       [
         "Account and profile",
-        "While your account is active; deleted within 30 days after you delete your account",
+        "While your account is active; deleted within 30 days after you delete your account. When you delete your account, we also delete your voice messages still on our servers within the same 30 days, except reported messages. Copies already on a friend's phone are not affected.",
       ],
       ["Device and technical data", "Up to 24 months"],
-      ["Reports and safety records", "As long as needed to keep the Services safe and meet legal obligations"],
+      ["Reports and safety records", "As long as needed to keep the Services safe and meet legal obligations, even if an account is deleted. When you report a message, we keep a copy of it, including the audio. When you report a person, we keep copies of up to five of the most recent messages they sent you that are still on our servers. While a report is open, we may also keep other messages that person sent you."],
     ],
   },
   {
@@ -186,7 +186,7 @@ const CONTENT: Block[] = [
   {
     type: "p",
     lead: "In the app:",
-    text: " you can edit your profile, delete messages, remove or block friends, turn off permissions in iOS Settings, and delete your account under Settings > Account > Delete Account.",
+    text: " you can edit your profile, delete messages, remove or block friends, turn off permissions in iOS Settings, and delete your account under Me > Account > Delete Account. Deleting a message you sent removes it from your own list. The copy on our servers is deleted on the schedule in Section 5.",
   },
   {
     type: "p",
